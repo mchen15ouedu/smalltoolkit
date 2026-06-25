@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smalltoolkit"
+version = "0.1.0"
+description = "Small reusable tools for hydrology/climate raster, NetCDF, zonal-stats, skill-score, and plotting workflows, distilled from years of one-off scripts."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "M. Chen", email = "hydros.ou.gpt@gmail.com" }]
+license = { text = "MIT" }
+keywords = ["hydrology", "climate", "raster", "geotiff", "zonal-statistics",
+            "triple-collocation", "spi", "baseflow", "usgs"]
+
+# Only numpy/pandas are hard requirements; everything else is imported lazily
+# inside the functions that need it, so `import smalltoolkit` works in a minimal
+# environment and each subdomain pulls in only what it uses.
+dependencies = [
+    "numpy",
+    "pandas",
+]
+
+[project.optional-dependencies]
+raster = ["rasterio", "geopandas", "rasterstats"]
+netcdf = ["netCDF4"]
+stats  = ["scipy", "statsmodels", "pymannkendall"]
+gauges = ["dataretrieval"]
+plots  = ["matplotlib"]
+all = [
+    "rasterio", "geopandas", "rasterstats", "netCDF4",
+    "scipy", "statsmodels", "pymannkendall", "dataretrieval", "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["smalltoolkit*"]
